@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment (secrets — never commit real keys)
+.env
+.env.local
+.env.*.local
+*.env.local
+
+# Supabase
+supabase/.temp/
+supabase/.data/
+supabase/.branches/
+
+# Payload
+payload-*.json
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Misc
+tsconfig.tsbuildinfo
+NUL
+*.tsbuildinfo
