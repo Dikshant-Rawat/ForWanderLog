@@ -1,5 +1,29 @@
+'use client'
+
 import Link from 'next/link'
 import { PageFrame, PageIntro, button } from '@/components/site'
+import { useAuth } from '@/hooks/useAuth'
+
+function GoogleSignInButton({ onSignedIn }: { onSignedIn?: () => void }) {
+  const { signInWithGoogle, loading, error } = useAuth()
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={signInWithGoogle}
+        disabled={loading}
+        className={`${button.secondary} w-full justify-center`}
+      >
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2v10h7a8 8 0 1 1-14 4" />
+        </svg>
+        {loading ? 'Opening Google…' : 'Continue with Google'}
+      </button>
+      {error && <p className="mt-2 text-sm text-coral">{error}</p>}
+    </div>
+  )
+}
 
 export default function AccountPage({ signUp }: { signUp: boolean }) {
   return (
@@ -12,8 +36,13 @@ export default function AccountPage({ signUp }: { signUp: boolean }) {
             text={signUp ? 'This is where you\'ll create your ForWanderlog account.' : 'This is where you\'ll sign in to your ForWanderlog account.'}
           />
           <div className="mt-6 rounded-xl border border-[#59483e] bg-[#27201c] p-4">
-            <h2 className="font-display text-lg font-extrabold">Google sign-in isn't available yet</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#e1d2c4]">Google hasn't been connected. You can still browse travelers, read trip notes, and explore the map without an account.</p>
+            <h2 className="font-display text-lg font-extrabold">Sign in with Google</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#e1d2c4]">
+              Your Wander License is tied to your Google account. First time? We\'ll ask you to pick a username after sign-in.
+            </p>
+          </div>
+          <div className="mt-5">
+            <GoogleSignInButton />
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link href="/map" className={button.primary}>Explore as a guest</Link>

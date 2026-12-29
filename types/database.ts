@@ -123,6 +123,9 @@ export interface UserRow {
   website_url: string | null;
   social_links: SocialLinks;
   preferences: UserPreferences;
+  license_number: number;          // 0 = not yet issued
+  card_theme: string;             // e.g. 'classic'
+  profile_visibility: 'private' | 'friends' | 'public';
   created_at: string;
   updated_at: string;
 }
@@ -142,9 +145,26 @@ export interface UserInsert {
   website_url?: string | null;
   social_links?: SocialLinks;
   preferences?: UserPreferences;
+  license_number?: number;       // leave 0; trigger issues the next number
+  card_theme?: string;
+  profile_visibility?: 'private' | 'friends' | 'public';
 }
 
 export type UserUpdate = Partial<Omit<UserInsert, 'id'>>;
+
+// ── card_codes (Wander License QR codes) ─────────────────────
+export interface CardCodeRow {
+  code: string;
+  user_id: string;
+  active: boolean;
+  created_at: string;
+}
+
+export interface CardCodeInsert {
+  code: string;
+  user_id: string;
+  active?: boolean;
+}
 
 // ── places ──────────────────────────────────────────────────
 
@@ -505,6 +525,11 @@ export type Database = {
         Row: PlaceSaveRow;
         Insert: Omit<PlaceSaveRow, 'created_at'>;
         Update: never;
+      };
+      card_codes: {
+        Row: CardCodeRow;
+        Insert: CardCodeInsert;
+        Update: Pick<CardCodeRow, 'active'>;
       };
     };
     Views: Record<string, never>;
