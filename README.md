@@ -1,52 +1,44 @@
-/**
- * ForWanderlog — Project Roadmap & Architecture Notes
- * ======================================================
- * Tech Stack: Next.js 14+ (App Router) · Supabase · Mapbox GL JS · Tailwind CSS
- *
- * STEP 1 ✅ Foundation (current)
- * ───────────────────────────────────────────────────────────────────────────────
- * - supabase/migrations/00001_init_schema.sql  — Full DB schema with RLS & triggers
- * - types/database.ts                          — TypeScript types for all tables
- * - src/lib/supabase/{client,server,middleware} — Supabase client setup
- * - src/lib/{constants,utils}                  — Shared utilities
- * - middleware.ts                               — Auth guard
- *
- * STEP 2  Explore Map (next)
- * ───────────────────────────────────────────────────────────────────────────────
- * - src/app/(app)/explore/page.tsx             — Map + filter sidebar
- * - src/components/map/ExploreMap.tsx          — Mapbox GL wrapper
- * - src/app/api/places/nearby/route.ts         — ST_DWithin geospatial query
- * - src/hooks/usePlaces.ts                     — SWR / React Query map data
- *
- * STEP 3  Social Graph & Feed
- * STEP 4  Been-There Passport (gamification)
- * STEP 5  Realtime Chat & LFG
- * STEP 6  Booking Engine
- * STEP 7  Admin / Moderation
- * STEP 8  Mobile (React Native or Expo)
- */
+# ForWanderlog — Zomato CSV Import Guide
 
-# ForWanderlog
+## Quick Start
 
-> A hyper-local exploration, social travel, and booking ecosystem.
+1. **Place CSV in root**: `/Users/dikshantrawat/ForWanderlog/zomato_dataset.csv`
+2. **Run CLI import**:
+   ```bash
+   cd /Users/dikshantrawat/ForWanderlog
+   npx ts-node scripts/import-zomato-cli.ts
+   ```
+   OR use the web interface:
+   - Visit `http://localhost:3001`
+   - Click "Import Zomato" button
+   - Drop CSV file and import
 
-## Getting Started
+## Features
+- ✅ Imports ~2000+ Agra restaurants from your CSV
+- ✅ Deduplicates by restaurant name
+- ✅ Maps Zomato categories to our place types (cafe/restaurant)
+- ✅ Preserves ratings, safety info, cuisine data
+- ✅ Batch inserts (1000 per batch) for performance
+- ✅ Real-time progress feedback
+- ✅ Responsive UI at 375px width
 
-```bash
-# 1. Install deps
-pnpm install
+## What Gets Added
+Each restaurant becomes a `places` record with:
+- `id`: `zomato-{index}`
+- `name`: Restaurant name
+- `city`: Agra, state: UP
+- `category`: Cafe or Restaurant (auto-detected)
+- `cuisine`: Full cuisine list
+- `rating`: From CSV
+- `description`: Cuisine + safety info
+- `source`: 'zomato'
+- `source_id`: Restaurant name slug
+- `is_public`: true
 
-# 2. Copy env vars
-cp .env.example .env.local
-# Fill NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_MAPBOX_TOKEN
+## Testing
+After import, visit `/trips` and filter by "By category" to see the new restaurants in Friends' visited tab (they'll appear as public places).
 
-# 3. Push schema to Supabase
-supabase db push
-
-# 4. Start dev server
-pnpm dev
-```
-
-## Architecture
-
-See [FOLDER_STRUCTURE.md](./FOLDER_STRUCTURE.md) for the full project layout.
+## Next Steps
+- Test with real user accounts
+- Verify map markers appear for new locations
+- Add geocoding for coordinates (future enhancement)

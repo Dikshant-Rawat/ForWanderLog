@@ -1,0 +1,974 @@
+{
+  "total_after_dedupe": 35551,
+  "city_groups": {
+    "Agra": {
+      "unmatched_count": 496,
+      "sample_unmatched": [
+        "Campus Bakers",
+        "Mama Chicken Mama Franky House",
+        "GMB - Gopika Sweets & Restaurant",
+        "Shree Bankey Bihari Misthan Bhandar",
+        "Star Ultimate Pizza"
+      ]
+    },
+    "Haridwar": {
+      "unmatched_count": 193,
+      "sample_unmatched": [
+        "Burger King",
+        "Veer Ji Malai Chaap Wale",
+        "Bikaner Mishthan Bhandar",
+        "Sada Punjab",
+        "Punjabi Dhaba"
+      ]
+    },
+    "Hyderabad": {
+      "unmatched_count": 731,
+      "sample_unmatched": [
+        "Bikanervala",
+        "Lucky Restaurant",
+        "Lalaji Dilli Wale",
+        "Pizza Time",
+        "Indian Bakery"
+      ]
+    },
+    "Udaipur": {
+      "unmatched_count": 639,
+      "sample_unmatched": [
+        "Cake Wala",
+        "MBA Chai Wala",
+        "Tealogy",
+        "Jay Bhavani Vadapav",
+        "Cake Adda"
+      ]
+    },
+    "Chennai": {
+      "unmatched_count": 664,
+      "sample_unmatched": [
+        "Cake House",
+        "Chicking",
+        "Dessi Cuppa",
+        "Theobroma",
+        "A2B - Adyar Ananda Bhavan"
+      ]
+    },
+    "Dhanbad": {
+      "unmatched_count": 186,
+      "sample_unmatched": [
+        "Kwality Wall\u2019s Frozen Dessert and Ice Cream Shop",
+        "Grameen Kulfi",
+        "WOW! China",
+        "Royal Bakers",
+        "Chatkara"
+      ]
+    },
+    "Kolhapur": {
+      "unmatched_count": 318,
+      "sample_unmatched": [
+        "Laziz Pizza",
+        "Bawarchi Biryani",
+        "New Datta Bhel House",
+        "Kiosk Kaffee",
+        "The Kerala Cafe"
+      ]
+    },
+    "Lucknow": {
+      "unmatched_count": 777,
+      "sample_unmatched": [
+        "Pizza Cave",
+        "Shivam Restaurant",
+        "Wendy's Burgers",
+        "Lazeez",
+        "Rominus Pizza And Burger"
+      ]
+    },
+    "Belgaum": {
+      "unmatched_count": 279,
+      "sample_unmatched": [
+        "KFC",
+        "Saffron Restaurant",
+        "Ibaco",
+        "Paratha Corner",
+        "New Donne Biryani"
+      ]
+    },
+    "Durgapur": {
+      "unmatched_count": 201,
+      "sample_unmatched": [
+        "Subway",
+        "Barbeque Nation",
+        "UBQ by Barbeque Nation",
+        "WOW! Momo",
+        "Wow Pizza"
+      ]
+    },
+    "Patna": {
+      "unmatched_count": 565,
+      "sample_unmatched": [
+        "The Burger Company",
+        "Chennai Express",
+        "Delhi 6",
+        "Anna Ka Dosa",
+        "Burger Singh - Big Punjabi Burgers"
+      ]
+    },
+    "Delhi NCR": {
+      "unmatched_count": 971,
+      "sample_unmatched": [
+        "Haldiram's",
+        "Bistro 57",
+        "Dasaprakash",
+        "Cake Palace",
+        "Cremeborne - Ice Creams and Desserts"
+      ]
+    },
+    "Bangalore": {
+      "unmatched_count": 381,
+      "sample_unmatched": [
+        "Bakingo",
+        "Cheesecake & Co.",
+        "Taj Hotel",
+        "Apna Dhaba",
+        "RollsKing"
+      ]
+    },
+    "Bhubaneswar": {
+      "unmatched_count": 459,
+      "sample_unmatched": [
+        "The Belgian Waffle Co.",
+        "Giani Ice Cream",
+        "Asia Seven \u2013 Sizzling Chinese",
+        "Street Foods By Punjab Grill",
+        "Chef Bakers"
+      ]
+    },
+    "Ajmer": {
+      "unmatched_count": 349,
+      "sample_unmatched": [
+        "Vadilal Ice Creams",
+        "Love Cafetaria",
+        "Gangaur Pizza Point",
+        "Dhanna Kachori",
+        "Krishna Family Dhaba"
+      ]
+    },
+    "Allahabad": {
+      "unmatched_count": 549,
+      "sample_unmatched": [
+        "NIC Ice Creams",
+        "Pind Balluchi",
+        "LunchBox - Meals and Thalis",
+        "Dum Safar Biryani by Barbeque Nation",
+        "Hyderabadi Biryani"
+      ]
+    },
+    "Bhopal": {
+      "unmatched_count": 675,
+      "sample_unmatched": [
+        "Cake Factory",
+        "GetAWay - Ice Creams & Desserts",
+        "Oven Story Pizza - Standout Toppings",
+        "Molecule Air Bar",
+        "Cake Kanha & Bakery"
+      ]
+    },
+    "Gaya": {
+      "unmatched_count": 195,
+      "sample_unmatched": [
+        "Laziz Family Restaurant",
+        "Keventers - Milkshakes & Desserts",
+        "Haldiram's Prabhuji",
+        "Al-Beik's Restaurant",
+        "The Spice Affair"
+      ]
+    },
+    "Dehradun": {
+      "unmatched_count": 673,
+      "sample_unmatched": [
+        "Pizza Hub",
+        "Biryani Brothers",
+        "IGP Cakes",
+        "The Waffle Co.",
+        "Drunken Monkey"
+      ]
+    },
+    "Jaipur": {
+      "unmatched_count": 632,
+      "sample_unmatched": [
+        "Mama's Parantha",
+        "Cake World",
+        "Cake Culture",
+        "Cake & Bake",
+        "Oven The Bakery & Cafe"
+      ]
+    },
+    "Jamshedpur": {
+      "unmatched_count": 425,
+      "sample_unmatched": [
+        "Biryani By Kilo",
+        "Anand",
+        "Kwality Wall's Frozen Dessert And Ice Cream Shop",
+        "Junction",
+        "National Bakery"
+      ]
+    },
+    "Varanasi": {
+      "unmatched_count": 547,
+      "sample_unmatched": [
+        "Urban Vada Pav",
+        "Tapri",
+        "Ambrosia Restaurant",
+        "De Thali",
+        "The Chocolate Heaven"
+      ]
+    },
+    "Bareilly": {
+      "unmatched_count": 457,
+      "sample_unmatched": [
+        "Faasos - Wraps & Rolls",
+        "Frozen Bottle - Milkshakes, Desserts And Ice Cream",
+        "The good bowl",
+        "The biryani life",
+        "Punjabi Tadka"
+      ]
+    },
+    "Kanpur": {
+      "unmatched_count": 957,
+      "sample_unmatched": [
+        "FNP Cakes By Ferns N Petals",
+        "Gourmet Ice Cream Cake By Baskin Robbins",
+        "Pure Veg Meals By LunchBox",
+        "Cake Hub",
+        "Samocha - Stories Around Chai"
+      ]
+    },
+    "Aligarh": {
+      "unmatched_count": 267,
+      "sample_unmatched": [
+        "Nazeer Foods",
+        "Cafe Coffee Day",
+        "Food Adda",
+        "VIP Pizza",
+        "Darjeeling Snacks Momo's Point"
+      ]
+    },
+    "Guwahati": {
+      "unmatched_count": 655,
+      "sample_unmatched": [
+        "China Town",
+        "Sagar Ratna",
+        "Fat Tiger",
+        "Cafe Choco Craze",
+        "Pavman"
+      ]
+    },
+    "Chandigarh": {
+      "unmatched_count": 671,
+      "sample_unmatched": [
+        "Behrouz Biryani",
+        "Starbucks Coffee",
+        "Xero Degrees",
+        "Biryani Blues",
+        "La Pino'z Pizza"
+      ]
+    },
+    "Kota": {
+      "unmatched_count": 623,
+      "sample_unmatched": [
+        "Sweet Truth - Cake and Desserts",
+        "Pizza Day",
+        "Nothing Before Coffee",
+        "Cake Corner",
+        "Cake Delight"
+      ]
+    },
+    "Amritsar": {
+      "unmatched_count": 521,
+      "sample_unmatched": [
+        "Winni Cakes & More",
+        "Bansal Sweets",
+        "Kale Da Dhaba",
+        "Marwari Dhaba",
+        "R K Food Plaza"
+      ]
+    },
+    "Ujjain": {
+      "unmatched_count": 199,
+      "sample_unmatched": [
+        "Why Not Momos",
+        "Door Ka Tandoor",
+        "Home Made Kitchen",
+        "Chai Kaapi",
+        "Momos Hut"
+      ]
+    },
+    "Gorakhpur": {
+      "unmatched_count": 392,
+      "sample_unmatched": [
+        "Cake Golden",
+        "Khana Khajana",
+        "Wat-a-Burger! - India ka Burger",
+        "Nainital Momos",
+        "Cake Center"
+      ]
+    },
+    "Kharagpur": {
+      "unmatched_count": 124,
+      "sample_unmatched": [
+        "Sadda Adda",
+        "Mio Amore",
+        "Chai Break",
+        "Kathi Junction",
+        "Peep Kitchen"
+      ]
+    },
+    "Mysore": {
+      "unmatched_count": 270,
+      "sample_unmatched": [
+        "Baskin Robbins - Ice Cream Desserts",
+        "EatFit - All Things Healthy",
+        "Leon's Burgers & Wings",
+        "Kapoor's Cafe",
+        "Shanmukha"
+      ]
+    },
+    "Jodhpur": {
+      "unmatched_count": 631,
+      "sample_unmatched": [
+        "Mughlai Darbaar",
+        "Backyard Burgers",
+        "Pizza Story",
+        "New Bawarchi Fast Food",
+        "AFC - American Fried Chicken"
+      ]
+    },
+    "Indore": {
+      "unmatched_count": 670,
+      "sample_unmatched": [
+        "Theka Coffee",
+        "Cream Centre",
+        "Sanjha Chulha",
+        "Chawlas 2",
+        "Food Fusion"
+      ]
+    },
+    "Guntur": {
+      "unmatched_count": 272,
+      "sample_unmatched": [
+        "Firangi Bake",
+        "Dumont Creamery",
+        "Hotel Babu Biryani Point",
+        "Amaravathi Food Court",
+        "Venkatesh Grand"
+      ]
+    },
+    "Meerut": {
+      "unmatched_count": 497,
+      "sample_unmatched": [
+        "Delhi Darbar Restaurant",
+        "Pizza Zone",
+        "Ashok Fast Food",
+        "The Yellow Chilli",
+        "Pizza Hot"
+      ]
+    },
+    "Nashik": {
+      "unmatched_count": 544,
+      "sample_unmatched": [
+        "Cake Story",
+        "Monginis Cake Shop",
+        "Olio - The Wood Fired Pizzeria",
+        "Crusto's - Cheese Burst Pizza",
+        "Krishna Chat Bhandar"
+      ]
+    },
+    "Jabalpur": {
+      "unmatched_count": 345,
+      "sample_unmatched": [
+        "Veg Daawat By Behrouz",
+        "99 Pancakes",
+        "Cake Bank",
+        "Cake Box",
+        "Pizza 49"
+      ]
+    },
+    "Asansol": {
+      "unmatched_count": 82,
+      "sample_unmatched": [
+        "Shree Vrindavan Sweets",
+        "Park cafe",
+        "Momos World",
+        "Kolkata Ashirwad Biryani",
+        "Himland"
+      ]
+    },
+    "Jalandhar": {
+      "unmatched_count": 660,
+      "sample_unmatched": [
+        "Tandoori Flames",
+        "The Chaap Hub",
+        "Silver Spoon",
+        "Papa Chicken",
+        "Dominer Pizza"
+      ]
+    },
+    "Coimbatore": {
+      "unmatched_count": 598,
+      "sample_unmatched": [
+        "What a Sandwich",
+        "Kailash Parbat",
+        "The London Shakes",
+        "Bombay Kulfi",
+        "Taste Of Malabar"
+      ]
+    },
+    "Trivandrum": {
+      "unmatched_count": 387,
+      "sample_unmatched": [
+        "Costa Coffee",
+        "Wok N Roll",
+        "Dindigul Thalappakatti",
+        "Hotel Annapoorna",
+        "Zwarma"
+      ]
+    },
+    "Ahmedabad": {
+      "unmatched_count": 459,
+      "sample_unmatched": [
+        "Shakti - The Sandwich Shop",
+        "Prince Bhajipav",
+        "Burger Farm",
+        "Honest",
+        "Das Khaman"
+      ]
+    },
+    "Jamnagar": {
+      "unmatched_count": 181,
+      "sample_unmatched": [
+        "La Milano Pizzeria",
+        "William John's Pizza",
+        "William John's Pizza Superlative",
+        "Dosa House",
+        "Hotel Kalatit International - Rajbhog Restaurant"
+      ]
+    },
+    "Vadodara": {
+      "unmatched_count": 573,
+      "sample_unmatched": [
+        "Hocco Eatery",
+        "MMV - Mumbaiya Misal & Vadapav",
+        "Dangee Dums",
+        "Momoman",
+        "Chai Wai"
+      ]
+    },
+    "Bhavnagar": {
+      "unmatched_count": 203,
+      "sample_unmatched": [
+        "Sam's Pizza",
+        "Bombay Biryani",
+        "Martino'z Pizza",
+        "Dhakka Mukki Eatery",
+        "Santushti Shakes & More"
+      ]
+    },
+    "Rajkot": {
+      "unmatched_count": 457,
+      "sample_unmatched": [
+        "9834 The Fruit Truck",
+        "Wok On Fire",
+        "Jugaadi Adda",
+        "Tea Post",
+        "Sankalp"
+      ]
+    },
+    "Manipal": {
+      "unmatched_count": 123,
+      "sample_unmatched": [
+        "Pizza Hut",
+        "Natural Ice Cream",
+        "Kediyoor Confectionery",
+        "Cafe Boda Sheera",
+        "Dollops"
+      ]
+    },
+    "Surat": {
+      "unmatched_count": 628,
+      "sample_unmatched": [
+        "Puffizza",
+        "Kutchi King",
+        "P. Bhagat Tarachand",
+        "Rajasthani Tadka",
+        "Trishiv Chinese Corner"
+      ]
+    },
+    "Junagadh": {
+      "unmatched_count": 126,
+      "sample_unmatched": [
+        "Chhaswala",
+        "Real Paprika",
+        "Pandeyji parcel point",
+        "Sagar Restaurant",
+        "The Kitchen"
+      ]
+    },
+    "Kolkata": {
+      "unmatched_count": 1084,
+      "sample_unmatched": [
+        "Taco Bell",
+        "Masala Kitchen",
+        "Swad Restaurant",
+        "Food Bay",
+        "Scoop"
+      ]
+    },
+    "Raipur": {
+      "unmatched_count": 514,
+      "sample_unmatched": [
+        "Khana Khazana",
+        "Suruchi",
+        "Yaaran Da Adda",
+        "Goli Vada Pav No. 1",
+        "Maggi Point"
+      ]
+    },
+    "Siliguri": {
+      "unmatched_count": 474,
+      "sample_unmatched": [
+        "Food Box",
+        "Wack Waffles & Brownies",
+        "My Cafe",
+        "Swagat",
+        "Momo Hut"
+      ]
+    },
+    "Pune": {
+      "unmatched_count": 595,
+      "sample_unmatched": [
+        "Huber & Holly",
+        "The Momo Co.",
+        "Biryani Hub",
+        "The Dessert Heaven - Pure Veg",
+        "Nawabi Zaika"
+      ]
+    },
+    "Bikaner": {
+      "unmatched_count": 283,
+      "sample_unmatched": [
+        "Mirch Masala",
+        "Hotel Sagar",
+        "Dimlight Restaurant",
+        "Vardhman Restaurant",
+        "The Pizza Club"
+      ]
+    },
+    "Ranchi": {
+      "unmatched_count": 185,
+      "sample_unmatched": [
+        "Cakes N Bakes",
+        "Kathi Nation",
+        "Hasty Tasty",
+        "Hot & Fresh",
+        "Chowringhee Square"
+      ]
+    },
+    "Puducherry": {
+      "unmatched_count": 269,
+      "sample_unmatched": [
+        "PVR Caf\u00e9",
+        "The Red Box",
+        "Hot Chips",
+        "Hot Breads",
+        "BurgerMan"
+      ]
+    },
+    "Mumbai": {
+      "unmatched_count": 601,
+      "sample_unmatched": [
+        "Mohanlal S Mithaiwala",
+        "The Brooklyn Creamery - Healthy Ice Cream",
+        "Krishna Restaurant",
+        "Cakeology",
+        "Hot Wok"
+      ]
+    },
+    "Ludhiana": {
+      "unmatched_count": 800,
+      "sample_unmatched": [
+        "Uncle Peter's Pancakes & Cafe",
+        "Sindh Punjab Dhaba",
+        "Fast N Fresh",
+        "Lunch Box",
+        "Baba Chicken"
+      ]
+    },
+    "Mangalore": {
+      "unmatched_count": 343,
+      "sample_unmatched": [
+        "Ovenfresh Cakes and Desserts",
+        "Kaati Zone Rolls and Wraps",
+        "The Dessert Zone",
+        "Slurpy Shakes",
+        "Burger It Up"
+      ]
+    },
+    "Patiala": {
+      "unmatched_count": 330,
+      "sample_unmatched": [
+        "Roll Express",
+        "Cake N Bake",
+        "Desi Box",
+        "Paratha King",
+        "Hotel Prince Palace"
+      ]
+    },
+    "Goa": {
+      "unmatched_count": 377,
+      "sample_unmatched": [
+        "Parantha Junction",
+        "Food Court",
+        "Punjabi Chulha",
+        "Niyaaz",
+        "Cremeux Cafe & Bistro"
+      ]
+    },
+    "Thrissur": {
+      "unmatched_count": 214,
+      "sample_unmatched": [
+        "Hot Box",
+        "Domino's Pizza",
+        "Fruit Bae",
+        "Burger Castle",
+        "Grill N Chill"
+      ]
+    },
+    "Alappuzha": {
+      "unmatched_count": 46,
+      "sample_unmatched": [
+        "Kubaba Kuzhimanthi",
+        "Chillies Restaurant",
+        "Karthika Hotel",
+        "Madras Veg Tables",
+        "Halais Family Restaurant"
+      ]
+    },
+    "Nagpur": {
+      "unmatched_count": 580,
+      "sample_unmatched": [
+        "Moti Mahal Restaurant",
+        "Dastarkhwan",
+        "Sardaar Ji",
+        "Momo G",
+        "B'Creamy"
+      ]
+    },
+    "Amravati": {
+      "unmatched_count": 316,
+      "sample_unmatched": [
+        "Chicago Pizza",
+        "Hotel Abdullah",
+        "Rohit Wadewala",
+        "Hotel Vandu International",
+        "Raghuvir Sweets"
+      ]
+    },
+    "Warangal": {
+      "unmatched_count": 232,
+      "sample_unmatched": [
+        "Cake Plaza",
+        "Cream Stone Ice Cream",
+        "Cake Master",
+        "Hotel Ashoka",
+        "The Thickshake Factory"
+      ]
+    },
+    "Nellore": {
+      "unmatched_count": 242,
+      "sample_unmatched": [
+        "Pizza House",
+        "IceBerg Organic Icecreams",
+        "The Shawarma Company",
+        "Fusion Biryani",
+        "Mr. Pulao"
+      ]
+    },
+    "Moradabad": {
+      "unmatched_count": 279,
+      "sample_unmatched": [
+        "Pizza Club",
+        "Malgudi Days",
+        "Rice Bowl",
+        "New Madras Cafe",
+        "Pizza Mart"
+      ]
+    },
+    "Cuttack": {
+      "unmatched_count": 289,
+      "sample_unmatched": [
+        "Kouzina Kafe - The Food Court",
+        "The Cake Shop",
+        "7th Heaven",
+        "Burger House",
+        "Bawarchi Express"
+      ]
+    },
+    "Jhansi": {
+      "unmatched_count": 345,
+      "sample_unmatched": [
+        "Amritsari Haveli",
+        "Chicken King",
+        "Haveli Restaurant",
+        "Siddhi Vinayak Restaurant",
+        "Masala Darbar"
+      ]
+    },
+    "Aurangabad": {
+      "unmatched_count": 93,
+      "sample_unmatched": [
+        "Aradhya Cakes",
+        "Unique Pizza",
+        "Hidayat Kitchen",
+        "The Cheesy Bites",
+        "Shri Krishna Pure Veg Snacks Center"
+      ]
+    },
+    "Palakkad": {
+      "unmatched_count": 97,
+      "sample_unmatched": [
+        "Just Bake",
+        "Indraprastha Restaurant",
+        "Tharavadu",
+        "Burger Tree",
+        "Amul"
+      ]
+    },
+    "Vijayawada": {
+      "unmatched_count": 558,
+      "sample_unmatched": [
+        "Red Bucket Biryani",
+        "Pizza World",
+        "Sweet Magic",
+        "Gismat Arabic Restaurant",
+        "The Bread Basket"
+      ]
+    },
+    "Trichy": {
+      "unmatched_count": 250,
+      "sample_unmatched": [
+        "Kerala Mess",
+        "Food Junction",
+        "CK's Bakery",
+        "Cake Waves",
+        "Superstar Pizza"
+      ]
+    },
+    "Jalgaon": {
+      "unmatched_count": 234,
+      "sample_unmatched": [
+        "Pizza Heaven",
+        "The Cake Gallery",
+        "MOC - The American Restaurant",
+        "Bombay Chicken Biryani",
+        "Priyanka ice cream corner"
+      ]
+    },
+    "Darbhanga": {
+      "unmatched_count": 88,
+      "sample_unmatched": [
+        "Pizza Point",
+        "Anand Bakers",
+        "Anand Baker's",
+        "New Rajasthan Restaurant",
+        "Ranjeet Restaurant"
+      ]
+    },
+    "Madurai": {
+      "unmatched_count": 348,
+      "sample_unmatched": [
+        "Biryani Paradise",
+        "Le Wrap Factorie",
+        "Famous Jigarthanda",
+        "Sandwich Hub",
+        "The Sandwich Club"
+      ]
+    },
+    "Gonda": {
+      "unmatched_count": 43,
+      "sample_unmatched": [
+        "Zaffran Restaurant",
+        "Goli Vada Pav",
+        "Go 69 Pizza",
+        "Melting Moments",
+        "The Chef Kitchen"
+      ]
+    },
+    "Salem": {
+      "unmatched_count": 251,
+      "sample_unmatched": [
+        "Delights by INOX",
+        "Momomia",
+        "Shero Home Food - Chettinad",
+        "Cream & Fudge",
+        "The Kati Roll Shop"
+      ]
+    },
+    "Rishikesh": {
+      "unmatched_count": 75,
+      "sample_unmatched": [
+        "34 Chowringhee Lane",
+        "Apna Kitchen",
+        "Jaysika Dehradun Fast Food",
+        "Oregano",
+        "Happy Eats"
+      ]
+    },
+    "Tirunelveli": {
+      "unmatched_count": 161,
+      "sample_unmatched": [
+        "Ambur Star Briyani",
+        "Madurai Famous Jigarthanda",
+        "Blaack Forest",
+        "Hotel Sri Visaha Bhavan (Junction)",
+        "Annapoorna Garden Restaurant"
+      ]
+    },
+    "Saharanpur": {
+      "unmatched_count": 225,
+      "sample_unmatched": [
+        "Roll Baby Roll",
+        "Grill Inn",
+        "Ghar Ki Rasoi",
+        "Janta Bakers",
+        "Khushi Fast Food"
+      ]
+    },
+    "Darjeeling": {
+      "unmatched_count": 30,
+      "sample_unmatched": [
+        "Noor The Biryani House",
+        "Biryani Baar",
+        "Olive : Tej Hotels And Resorts",
+        "Hotel Seven Seventeen",
+        "Foodaholic Cafe"
+      ]
+    },
+    "Visakhapatnam": {
+      "unmatched_count": 147,
+      "sample_unmatched": [
+        "Food House",
+        "Seven Spices",
+        "Deccan Biryani Limited",
+        "Puliyogare Company",
+        "Ramachandra Parlour"
+      ]
+    },
+    "Dharamshala": {
+      "unmatched_count": 91,
+      "sample_unmatched": [
+        "Food Safari",
+        "City Heart Restaurant",
+        "Vinod Chat Bhandar",
+        "Maa Kali Bakery and Fast Food",
+        "Chatori Gully"
+      ]
+    },
+    "Sangli": {
+      "unmatched_count": 229,
+      "sample_unmatched": [
+        "Hotel Kohinoor",
+        "Hotel Sarovar",
+        "Food Lab",
+        "Hotel New Hanuman Executive",
+        "Natraj Annex"
+      ]
+    },
+    "Firozabad": {
+      "unmatched_count": 74,
+      "sample_unmatched": [
+        "Praveen Patties Corner",
+        "Mr Burger Cafe",
+        "Goyal Restaurant",
+        "The Hunch Cafe",
+        "Sri Dauji Mishthan Bhandar Pvt. Ltd."
+      ]
+    },
+    "Nainital": {
+      "unmatched_count": 24,
+      "sample_unmatched": [
+        "The Live Kitchen",
+        "Shiva Pure Vegetarian Restaurant Old & Original",
+        "Shiva Restaurant - Pure Veg",
+        "The Paradise Restaurant",
+        "Golghar Restaurant"
+      ]
+    },
+    "Solapur": {
+      "unmatched_count": 324,
+      "sample_unmatched": [
+        "Beyond Temptation",
+        "The Shawarma Point",
+        "Hotel Surbhi",
+        "Dessert Villa",
+        "Hotel Amantran"
+      ]
+    },
+    "Jammu": {
+      "unmatched_count": 86,
+      "sample_unmatched": [
+        "Pahalwan's",
+        "The Grandstand",
+        "Grandstand Express",
+        "Momos Rolls & More",
+        "Eat & Eat Delicious Fast Food"
+      ]
+    },
+    "Vellore": {
+      "unmatched_count": 143,
+      "sample_unmatched": [
+        "Jalpaan",
+        "99 Pizza",
+        "Madurai Pandiyan Hotel",
+        "Southern Masala",
+        "Shawarma Spot"
+      ]
+    },
+    "Manali": {
+      "unmatched_count": 31,
+      "sample_unmatched": [
+        "Super Bake",
+        "Canada Pizza",
+        "Beas Punjabi Dhaba",
+        "Baba Chai Bar",
+        "Sharma Punjabi Dhaba"
+      ]
+    },
+    "Motihari": {
+      "unmatched_count": 34,
+      "sample_unmatched": [
+        "Hungry Momos",
+        "Annapurna & Daughters",
+        "The Flavors Restaurant",
+        "Chef Vishal Hotel And Restaurant",
+        "Chilli Paradise Restro & Cafe"
+      ]
+    },
+    "Mussoorie": {
+      "unmatched_count": 4,
+      "sample_unmatched": [
+        "Cafe Young",
+        "Nijbhog",
+        "Cafenix",
+        "Zaika Dilli-6"
+      ]
+    },
+    "Shimla": {
+      "unmatched_count": 36,
+      "sample_unmatched": [
+        "Cake Masters",
+        "Pyramid Express",
+        "Singh's Tandoor",
+        "Shimla Cafe",
+        "Kay Cee"
+      ]
+    }
+  }
+}

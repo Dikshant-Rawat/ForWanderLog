@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { Icon } from '@/components/wander-license';
 import { PageFrame, button, kicker } from '@/components/site';
 import { fieldNotes } from '@/lib/featured-traveler';
+import Navbar from '@/components/site/Navbar';
 
 export default function HomePage() {
   return (
     <PageFrame active="/">
+      <Navbar />
       <main id="main-content" className="px-4 pt-6 pb-14 sm:px-8 sm:pt-8">
         <div className="mx-auto max-w-[1260px]">
           <section className="relative isolate flex min-h-[510px] items-end overflow-hidden rounded-[22px] border border-[#42372e] bg-[#3b2921] sm:min-h-[530px] sm:items-center">

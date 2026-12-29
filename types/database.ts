@@ -113,9 +113,11 @@ export interface UserRow {
   username: string;
   display_name: string;
   avatar_url: string | null;
-  bio: string | null;
+  full_name: string | null;       // Wander License full name
+  bio: string | null;             // Short bio, max 200 chars
   hometown: string | null;
   current_city: string | null;
+  home_base: string | null;       // Wander License home base / city
   passport_level: number;
   total_xp: number;
   is_verified: boolean;
@@ -126,6 +128,9 @@ export interface UserRow {
   license_number: number;          // 0 = not yet issued
   card_theme: string;             // e.g. 'classic'
   profile_visibility: 'private' | 'friends' | 'public';
+  vibe_tag: 'chill' | 'lively' | 'romantic' | 'work_friendly' | 'family_friendly' | 'hidden_gem' | 'touristy' | 'late_night' | 'instagrammable' | 'sports' | null;  // Wander License vibe
+  quote: string | null;           // Wander License custom quote (max 120 chars)
+  photo_url: string | null;       // Wander License profile photo URL
   created_at: string;
   updated_at: string;
 }
@@ -135,9 +140,11 @@ export interface UserInsert {
   username: string;
   display_name: string;
   avatar_url?: string | null;
+  full_name?: string | null;     // Wander License full name
   bio?: string | null;
   hometown?: string | null;
   current_city?: string | null;
+  home_base?: string | null;     // Wander License home base / city
   passport_level?: number;
   total_xp?: number;
   is_verified?: boolean;
@@ -148,6 +155,9 @@ export interface UserInsert {
   license_number?: number;       // leave 0; trigger issues the next number
   card_theme?: string;
   profile_visibility?: 'private' | 'friends' | 'public';
+  vibe_tag?: 'chill' | 'lively' | 'romantic' | 'work_friendly' | 'family_friendly' | 'hidden_gem' | 'touristy' | 'late_night' | 'instagrammable' | 'sports';  // Wander License vibe
+  quote?: string;                // Wander License custom quote (max 120 chars)
+  photo_url?: string;            // Wander License profile photo URL
 }
 
 export type UserUpdate = Partial<Omit<UserInsert, 'id'>>;

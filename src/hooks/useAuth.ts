@@ -6,6 +6,9 @@
  *  • `signInWithGoogle` kicks off Supabase's Google OAuth flow. After the
  *    OAuth callback the app lands back on a page; `ensureProfile` makes sure
  *    a row exists in `users` (first login picks a username).
+ *  • `signInWithTwitter` kicks off Supabase's Twitter (X) OAuth flow.
+ *  • `signInWithManual` handles email/password sign in, and `signUpWithManual`
+ *    creates a new email/password account.
  *  • `user` / `profile` are kept fresh via the Supabase auth listener.
  *  • `signOut` ends the session.
  */
@@ -16,7 +19,6 @@ import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 type User = Database['public']['Tables']['users']['Row'];
 
-
 export interface UseAuth {
   user:        SupabaseUser | null;
   profile:     User | null;
@@ -24,12 +26,15 @@ export interface UseAuth {
   hasProfile:  boolean;
   error:       string | null;
   signInWithGoogle: () => void;
+  signInWithTwitter: () => void;
+  signInWithManual: (email: string, password: string) => Promise<boolean>;
+  signUpWithManual: (email: string, password: string, name?: string) => Promise<boolean>;
   signOut:      () => Promise<void>;
   /** Ensure a users row exists for the current user; sets the username on first login. */
   ensureProfile:  (username?: string) => Promise<void>;
 }
 
-const GOOGLE_REDIRECT = '/auth/callback';
+const OAUTH_REDIRECT = '/auth/callback';
 
 export function useAuth(): UseAuth {
   const [user, setUser]       = useState<SupabaseUser | null>(null);
@@ -82,11 +87,92 @@ export function useAuth(): UseAuth {
     supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${appUrl}${GOOGLE_REDIRECT}`,
+        redirectTo: `${appUrl}${OAUTH_REDIRECT}`,
         queryParams: { prompt: 'select_account' },
       },
     });
   }, []);
+
+  // ── Twitter (X) OAuth ───────────────────────────────────────
+  const signInWithTwitter = useCallback(() => {
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? window.location.origin;
+    supabase.auth.signInWithOAuth({
+      provider: 'twitter',
+      options: {
+        redirectTo: `${appUrl}${OAUTH_REDIRECT}`,
+      },
+    });
+  }, []);
+
+  // ── Email/password sign in ──────────────────────────────────
+  const signInWithManual = useCallback(
+    async (email: string, password: string): Promise<boolean> => {
+      setError(null);
+      if (!email || !password) {
+        setError('Email and password are required');
+        return false;
+      }
+
+      const { data, error: err } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (err) {
+        setError(err.message);
+        return false;
+      }
+
+      if (data.session?.user) {
+        await ensureProfile();
+      }
+      return true;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
+  // ── Email/password sign up ──────────────────────────────────
+  const signUpWithManual = useCallback(
+    async (email: string, password: string, name?: string): Promise<boolean> => {
+      setError(null);
+      if (!email || !password) {
+        setError('Email and password are required');
+        return false;
+      }
+      if (password.length < 6) {
+        setError('Password must be at least 6 characters');
+        return false;
+      }
+
+      const { data, error: err } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name ?? '' },
+          emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL ?? window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (err) {
+        setError(err.message);
+        return false;
+      }
+
+      // If email confirmation is required, there is no session yet.
+      if (!data.session) {
+        setError('Check your email to confirm your account before signing in.');
+        return false;
+      }
+
+      if (data.session.user) {
+        await ensureProfile(name);
+      }
+      return true;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
@@ -127,6 +213,7 @@ export function useAuth(): UseAuth {
       if (err) throw new Error(err.message);
       setProfile(data as User);
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
@@ -137,6 +224,9 @@ export function useAuth(): UseAuth {
     hasProfile: profile !== null,
     error,
     signInWithGoogle,
+    signInWithTwitter,
+    signInWithManual,
+    signUpWithManual,
     signOut,
     ensureProfile,
   };

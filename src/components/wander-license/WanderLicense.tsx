@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Icon } from './Icon'
 
 export type IconName = 'compass' | 'share' | 'card' | 'compact' | 'spark' | 'arrow' | 'pin' | 'close' | 'check' | 'copy'
@@ -42,15 +42,39 @@ function Paperclip() {
   )
 }
 
-function Portrait({ data, compact = false }: { data: WanderProfile; compact?: boolean }) {
+function Portrait({ data, compact = false, onPhotoSelect }: { data: WanderProfile; compact?: boolean; onPhotoSelect?: (file: File) => void }) {
   const [failed, setFailed] = useState(false)
+  const [preview, setPreview] = useState<string | null>(null)
+  const [error, setError] = useState('')
+  const src = preview ?? data.avatar_url
+
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+
+  function handleFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return setError('Use JPG, PNG or WebP')
+    if (file.size > 5 * 1024 * 1024) return setError('Max size 5 MB')
+    setError('')
+    setFailed(false)
+    setPreview(URL.createObjectURL(file))
+    onPhotoSelect?.(file)
+  }
+
   return (
     <div className={`relative z-10 border border-[#9b8c76] bg-[#fff9ed] shadow-[0_3px_7px_#44311e38] ${compact ? 'h-[5.1em] w-[4.8em] shrink-0 p-[0.24em]' : 'h-[10.9em] w-full -rotate-2 p-[0.33em]'}`}>
       <div className="grid size-full place-items-center overflow-hidden bg-[#d6bb9b] font-display text-[1.6em] font-extrabold text-[#533a29]">
-        {data.avatar_url && !failed
-          ? <Image width={520} height={650} src={data.avatar_url} alt={`Portrait of ${data.full_name}`} onError={() => setFailed(true)} className="size-full object-cover object-[center_38%] sepia-[.1]" />
+        {src && !failed
+          ? <Image src={src} unoptimized={Boolean(preview)} alt={`Portrait of ${data.full_name}`} width={300} height={300} onError={() => setFailed(true)} className="size-full object-cover object-center sepia-[.1]" />
           : <span aria-label={`Initials for ${data.full_name}`}>{data.full_name.split(/\s+/).slice(0, 2).map(part => part[0]).join('')}</span>}
       </div>
+      {onPhotoSelect && (
+        <label className="absolute inset-[0.33em] flex cursor-pointer items-end justify-center focus-within:outline-2 focus-within:outline-[#a73925] print:hidden">
+          <span role="status" className="mb-[.6em] bg-[#fff9ed]/90 px-[.6em] py-[.3em] text-[.68em] font-bold tracking-[.12em] text-[#902d1f] uppercase">{error || (src && !failed ? 'Change photo' : '+ Add photo')}</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFile} aria-label="Upload profile photo" className="sr-only" />
+        </label>
+      )}
       <Paperclip />
     </div>
   )
@@ -113,8 +137,8 @@ function Field({ label, value }: { label: string; value: string }) {
   return <div className="min-w-0"><dt className="text-[.64em] tracking-[.13em] text-[#49443c] uppercase">{label}</dt><dd title={value} className="mt-[.11em] truncate text-[1.03em] leading-tight font-bold uppercase">{value}</dd></div>
 }
 
-export function WanderLicense({ data, variant = 'default', onShare, onTrips }: {
-  data: WanderProfile; variant?: Variant; onShare: () => void; onTrips: () => void
+export function WanderLicense({ data, variant = 'default', onShare, onTrips, onPhotoSelect, fill = false }: {
+  data: WanderProfile; variant?: Variant; onShare: () => void; onTrips: () => void; onPhotoSelect?: (file: File) => void; fill?: boolean
 }) {
   const number = memberNumber(data.member_number)
   const code = shareCode(data.member_number)
@@ -124,7 +148,7 @@ export function WanderLicense({ data, variant = 'default', onShare, onTrips }: {
   const joins = data.joined_at.slice(0, 4)
 
   if (variant === 'compact') return (
-    <article aria-label={`Wander License for ${data.full_name}`} className="relative @container mx-auto w-full max-w-[640px]">
+    <article aria-label={`Wander License for ${data.full_name}`} className="relative mx-auto w-full max-w-[640px]" style={{ containerType: 'inline-size' }}>
       <div className="relative flex items-center gap-[1.05em] rounded-[1em] border-[3px] border-ink bg-paper px-[1.15em] py-[1.15em] font-mono text-[clamp(11px,2.5cqw,16px)] text-ink shadow-[0_20px_54px_#0009]">
         <div className="paper-grain pointer-events-none absolute inset-0 rounded-[inherit]" />
         <Portrait key={data.avatar_url} data={data} compact />
@@ -138,7 +162,7 @@ export function WanderLicense({ data, variant = 'default', onShare, onTrips }: {
   )
 
   return (
-    <article aria-label={`Wander License for ${data.full_name}`} className="relative @container mx-auto w-full max-w-[640px]">
+    <article aria-label={`Wander License for ${data.full_name}`} className={`relative mx-auto w-full ${fill ? '' : 'max-w-[640px]'}`} style={{ containerType: 'inline-size' }}>
       <div
         className={`group relative aspect-[8/5] w-full rounded-[1em] border-[.1875em] border-ink bg-paper px-[1.25em] pt-[.88em] pb-[.8em] font-mono text-[2.5cqw] text-ink shadow-[0_22px_56px_#000a] ${interactive ? 'motion-safe:rotate-[var(--tilt)] motion-safe:transition-[rotate,translate,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:rotate-0 motion-safe:focus-within:rotate-0 hover:shadow-[0_26px_62px_#000c]' : ''}`}
         style={{ '--tilt': `${((data.member_number * 7) % 31 - 15) / 10}deg` } as React.CSSProperties}
@@ -148,7 +172,7 @@ export function WanderLicense({ data, variant = 'default', onShare, onTrips }: {
           <header className="flex items-end justify-between gap-[.8em] border-b-2 border-ink pb-[.58em]">
             <div className="min-w-0">
               <p className="mb-[.32em] flex items-center gap-[.6em] text-[.62em] font-bold tracking-[.15em] uppercase"><span aria-hidden="true" className="text-[#a73925]">✦</span> ForWanderlog Travel Bureau</p>
-              <h2 className="whitespace-nowrap font-display text-[2.75em] leading-[.93] font-extrabold tracking-[-.075em] uppercase">Wander License</h2>
+              <h2 className="whitespace-nowrap font-display text-[1.8em] leading-[.93] font-extrabold tracking-[-.075em] uppercase">Wander License</h2>
             </div>
             <div className="shrink-0 border-l border-ink/35 pl-[.85em] text-right">
               <div className="text-[.61em] tracking-[.13em] whitespace-nowrap uppercase">License No.</div>
@@ -158,7 +182,7 @@ export function WanderLicense({ data, variant = 'default', onShare, onTrips }: {
 
           <section aria-label="Traveler details" className="grid min-h-0 flex-1 grid-cols-[10.65em_minmax(0,1fr)] gap-[1.15em] pt-[.83em]">
             <div className="min-w-0 pt-[.2em]">
-              <Portrait key={data.avatar_url} data={data} />
+              <Portrait key={data.avatar_url} data={data} onPhotoSelect={onPhotoSelect} />
               <div className="mt-[.28em] text-center">
                 <div title={data.full_name} className="truncate border-b border-[#302e28]/65 font-script text-[1.65em] leading-[.98] font-semibold text-[#2c3e50]">{data.full_name}</div>
                 <div className="mt-[.28em] text-[.56em] tracking-[.18em] text-[#49443c] uppercase">Signature of holder</div>
