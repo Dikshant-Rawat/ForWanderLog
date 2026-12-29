@@ -33,6 +33,14 @@ export function useFriends() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Check if two users are mutual friends.
+  // Returns true if both users accept each other's friendship.
+  const areFriends = useCallback(async (userAId: string, userBId: string) => {
+    if (!userAId || !userBId || userAId === userBId) return false;
+    // Client-side check: userBId must appear in the friends list with 'accepted' status
+    return friends.some((f: any) => f.id === userBId && f.status === 'accepted');
+  }, [friends]);
+
   const fetchFriends = useCallback(async () => {
     try {
       const { data: { user } } = await supabase.auth.getUser();

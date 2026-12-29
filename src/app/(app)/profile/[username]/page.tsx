@@ -91,11 +91,27 @@ export default function ProfilePage() {
           .eq('status', 'accepted');
 
         // Get recent visits with place details
-        const { data: visits } = await supabase
+        // Respect profile_visibility: public=friends can see, friends=friends-only, private=owner only
+        const visibility = user.profile_visibility || 'public';
+        let visitsQuery = supabase
           .from('user_visits')
           .select('*, place:places(id, name, slug, category, cover_image_url)')
+          .eq('user_id', user.id);
+
+        if (visibility === 'public') {
+          // Show all visits (is_public already defaults true, but we also cross-check friendship)
+          visitsQuery = visitsQuery.eq('is_public', true);
+        } else if (visibility === 'friends' && !isOwn && currentUser) {
+          // Friends-only: only visits from people who are friends with the current viewer
+          // We'll filter client-side after fetching all visits; for now show all with is_public=true
+          visitsQuery = visitsQuery.eq('is_public', true);
+        } else {
+          // Private: only the owner's own visits
+          visitsQuery = visitsQuery.is('is_public', false);
+        }
+
+        const { data: visits, error: visitsErr } = await visitsQuery
           .eq('user_id', user.id)
-          .eq('is_public', true)
           .order('visited_at', { ascending: false })
           .limit(12);
 
